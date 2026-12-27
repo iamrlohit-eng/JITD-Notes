@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome to the Course Notes Hub</title>
+  <style>
+    :root {
+      --bg-base: #f8fafc;
+      --surface: rgba(255, 255, 255, 0.94);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --accent-soft: #eff6ff;
+      --border-light: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      margin: 0;
+      color: var(--text-main);
+      background-color: var(--bg-base);
+      /* Topographic contour pattern */
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360' viewBox='0 0 360 360'%3E%3Cg fill='none' stroke='%23cbd5e1' stroke-width='1.15' stroke-opacity='0.65'%3E%3Cpath d='M-40 50 C 40 20, 110 110, 180 80 C 250 50, 310 -10, 400 50'/%3E%3Cpath d='M-40 110 C 50 85, 100 175, 180 145 C 260 115, 305 55, 400 110'/%3E%3Cpath d='M-40 170 C 60 150, 95 240, 180 210 C 265 180, 300 120, 400 170'/%3E%3Cpath d='M-40 230 C 55 210, 105 300, 180 270 C 255 240, 305 180, 400 230'/%3E%3Cpath d='M-40 290 C 45 270, 115 360, 180 330 C 245 300, 310 240, 400 290'/%3E%3Cpath d='M-40 350 C 40 330, 110 420, 180 390 C 250 360, 310 300, 400 350'/%3E%3Cpath d='M-40 -10 C 40 -30, 110 60, 180 30 C 250 0, 310 -60, 400 -10'/%3E%3Cellipse cx='95' cy='95' rx='42' ry='24' transform='rotate(-18 95 95)'/%3E%3Cellipse cx='95' cy='95' rx='22' ry='11' transform='rotate(-18 95 95)'/%3E%3Cellipse cx='275' cy='265' rx='48' ry='26' transform='rotate(14 275 265)'/%3E%3Cellipse cx='275' cy='265' rx='24' ry='12' transform='rotate(14 275 265)'/%3E%3C/g%3E%3C/svg%3E");
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: #0f172a;
+      color: #fff;
+      text-align: center;
+      padding: 3rem 1.25rem;
+      border-bottom: 3px solid var(--primary);
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.12);
+    }
+
+    header h1 {
+      margin: 0 0 0.5rem;
+      font-size: 2rem;
+      letter-spacing: -0.02em;
+    }
+
+    header p {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 1.02rem;
+    }
+
+    .container {
+      max-width: 850px;
+      width: 100%;
+      margin: 2.25rem auto;
+      padding: 0 1.25rem;
+      flex: 1;
+    }
+
+    .view-section {
+      display: none;
+      flex-direction: column;
+      gap: 1.25rem;
+      animation: fadeIn 0.22s ease-out;
+    }
+
+    .view-section.active {
+      display: flex;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .badge {
+      background: var(--accent-soft);
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 1.85rem;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1);
+      border-color: #cbd5e1;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .card h2 {
+      margin: 0 0 0.45rem;
+      font-size: 1.38rem;
+    }
+
+    .description {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.5;
+      margin: 0 0 1.25rem;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      padding: 0.68rem 1.3rem;
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-back {
+      background: #fff;
+      color: var(--text-main);
+      border-color: #cbd5e1;
+    }
+
+    .btn-back:hover {
+      background: #f1f5f9;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      background: rgba(248, 250, 252, 0.85);
+      border-top: 1px solid var(--border-light);
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1 id="page-title">Welcome to the Course Notes Hub</h1>
+    <p id="page-subtitle">A central place for B.E. (AI &amp; ML) course materials, lab programs, and resources.</p>
+  </header>
+
+  <main class="container">
+
+    <!-- HOME VIEW -->
+    <section id="view-home" class="view-section active">
+      <div class="card">
+        <div class="card-header">
+          <h2>📚 All Course Notes</h2>
+          <span class="badge">5 Subjects</span>
+        </div>
+        <p class="description">Access complete module-wise theory notes, question banks, and reference materials for
+          DSA, DDCO, Java, Operating Systems, and Mathematics (M3).</p>
+        <button type="button" class="btn" onclick="openPage('notes')">Open All Notes →</button>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>💻 Laboratory Manuals &amp; Programs</h2>
+          <span class="badge">3 Lab Courses</span>
+        </div>
+        <p class="description">Explore hands-on lab programs, sample outputs, and step-by-step terminal workflows for
+          Data Structures Lab (1BCSL306), Project Management with Git (BCS308C), and Java.</p>
+        <button type="button" class="btn" onclick="openPage('labs')">Open Lab Manuals →</button>
+      </div>
+    </section>
+
+    <!-- NOTES VIEW -->
+    <section id="view-notes" class="view-section">
+      <div class="top-bar">
+        <button type="button" class="btn btn-back" onclick="openPage('home')">← Back to Hub</button>
+        <span class="badge">Theory &amp; Module Notes</span>
+      </div>
+
+      <div class="card">
+        <h2>Data Structures &amp; Algorithms (DSA)</h2>
+        <p class="description">Digital notes, C/Python data structure concepts, and complexity sheets</p>
+        <a class="btn" href="https://drive.google.com/drive/folders/1VxKrBDa4kCTz7CG1qgap-QFmFZQdPShX?usp=drive_link"
+          target="_blank" rel="noopener">View DSA Notes</a>
+      </div>
+
+      <div class="card">
+        <h2>Digital Design &amp; Computer Organization (DDCO)</h2>
+        <p class="description">Module-wise notes (M1–M5), logic circuit diagrams, and VTU scheme</p>
+        <a class="btn" href="https://drive.google.com/drive/folders/1pundjskdpytxPn7fnichyP1erO3PviDi?usp=sharing"
+          target="_blank" rel="noopener">View DDCO Notes</a>
+      </div>
+
+      <div class="card">
+        <h2>Object-Oriented Programming with Java</h2>
+        <p class="description">Theory notes, OOP concepts, and reference textbook materials</p>
+        <a class="btn" href="https://drive.google.com/drive/folders/10rY8XNs9msJMdoc1YgI40A4ZYUWYNmgW?usp=drive_link"
+          target="_blank" rel="noopener">View Java Notes</a>
+      </div>
+
+      <div class="card">
+        <h2>Operating Systems (OS)</h2>
+        <p class="description">Process scheduling, memory management, deadlocks, and file systems</p>
+        <a class="btn" href="https://drive.google.com/drive/folders/1DiIzaZGnrW8oKmomL8jqAs-LyRhvflEo?usp=drive_link"
+          target="_blank" rel="noopener">View OS Notes</a>
+      </div>
+
+      <div class="card">
+        <h2>Mathematics - M3 (BCS301)</h2>
+        <p class="description">Probability distributions, statistics, modular arithmetic, and question banks</p>
+        <a class="btn" href="https://drive.google.com/drive/folders/1JSiRVhN9vc_wHhCfoDTWnyo8lJj7CQbu?usp=drive_link"
+          target="_blank" rel="noopener">View M3 Notes</a>
+      </div>
+    </section>
+
+    <!-- LAB MANUALS VIEW -->
+    <section id="view-labs" class="view-section">
+      <div class="top-bar">
+        <button type="button" class="btn btn-back" onclick="openPage('home')">← Back to Hub</button>
+        <span class="badge">Practical &amp; Lab Resources</span>
+      </div>
+
+      <div class="card">
+        <h2>Data Structures Laboratory (1BCSL306)</h2>
+        <p class="description">Complete C lab manual with 6 Part-A core programs, 6 Part-B open-ended experiments, and
+          sample outputs</p>
+        <a class="btn" href="https://iamrlohit-eng.github.io/C-Lab-Manual/" target="_blank" rel="noopener">Open DS Lab
+          Manual</a>
+      </div>
+
+      <div class="card">
+        <h2>Project Management with Git (BCS308C)</h2>
+        <p class="description">12 guided Git experiments, 22 core commands, branching, stashing, rebasing, and expected
+          terminal outputs</p>
+        <a class="btn" href="https://iamrlohit-eng.github.io/git-tutorial/" target="_blank" rel="noopener">Open Git Lab
+          Manual</a>
+      </div>
+
+      <div class="card">
+        <h2>Object-Oriented Programming with Java Lab</h2>
+        <p class="description">10 lab programs with questions and complete source code</p>
+        <a class="btn" href="https://iamrlohit-eng.github.io/Java-Programs">Open Java Lab Programs</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>© Lohith Raj R • Made with ❤️ in Davangere</footer>
+
+  <script>
+    const pageMeta = {
+      home: {
+        title: "Welcome to the Course Notes Hub",
+        subtitle: "A central place for B.E. (AI & ML) course materials, lab programs, and resources."
+      },
+      notes: {
+        title: "All Course Notes",
+        subtitle: "Module-wise theory notes, question banks, and study resources."
+      },
+      labs: {
+        title: "Laboratory Manuals & Programs",
+        subtitle: "Hands-on lab experiments, source code, and command references."
+      }
+    };
+
+    function openPage(pageKey, updateHash = true) {
+      const target = Object.hasOwn(pageMeta, pageKey) ? pageKey : "home";
+
+      document.querySelectorAll(".view-section").forEach((section) => {
+        section.classList.remove("active");
+      });
+      document.getElementById(`view-${target}`).classList.add("active");
+      document.getElementById("page-title").textContent = pageMeta[target].title;
+      document.getElementById("page-subtitle").textContent = pageMeta[target].subtitle;
+
+      if (updateHash) {
+        const url = target === "home" ? window.location.pathname : `#${target}`;
+        history.pushState({ page: target }, "", url);
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Browser back/forward buttons
+    window.addEventListener("popstate", () => {
+      openPage(window.location.hash.slice(1), false);
+    });
+
+    // Direct links such as #notes or #labs
+    window.addEventListener("DOMContentLoaded", () => {
+      openPage(window.location.hash.slice(1), false);
+    });
+  </script>
+</body>
+
+</html>
